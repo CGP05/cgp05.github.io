@@ -14,4 +14,4 @@ Added a data visualization map of the ridings that were held and flipped in the 
 
 I made the map by editing an SVG (Scalable Vector Graphics ) file in Inkscape.
 
-I also regularily maintain Wikipedia, especially by finding and cleaning polling data related to Canadian elections.
+I also regularly maintain Wikipedia, especially by finding and cleaning polling data related to Canadian elections.
