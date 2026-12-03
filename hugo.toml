@@ -35,13 +35,7 @@ url = "/portfolio/school-projects/"
 weight = 3
 
 [[menu.main]]
-identifier = "resume"
-name = "Resume"
-url = "/resume/"
-weight = 4
-
-[[menu.main]]
 identifier = "about"
 name = "About"
 url = "/about/"
-weight = 5
+weight = 4
