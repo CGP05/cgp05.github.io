@@ -1,5 +1,5 @@
 ---
-title: "ECO202 research paper"
+title: "Government Spending and GDP Growth in Canada: A 40-Year Analysis"
 draft: false
 slug: "eco202-paper"
 params:

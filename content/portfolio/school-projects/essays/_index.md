@@ -1,5 +1,5 @@
 ---
-title: "A few of my essays"
+title: "Academic writing"
 hiddenInHomeList: true
 ---
 

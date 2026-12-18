@@ -1,9 +1,7 @@
 ---
-title: POL317 Public Policy
+title: Rational Choice Theory
 hiddenInHomeList: true
 ---
-
-# Rational Choice Theory
 
 **Question (Week 1, May 7):** “To what extent do behavioural and emotional models displace rational choice as a general theory of political action, as opposed to operating as bounded corrections within it?”
  

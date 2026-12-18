@@ -1,9 +1,7 @@
 ---
-title: POL215 Canadian Government
+title: Kindergarten or Coliseum? Question Period and Canadian Democracy Analyzed Quantitatively and Qualitatively
 hiddenInHomeList: true
 ---
-# Kindergarten or Coliseum? Question Period and Canadian Democracy Analyzed Quantitatively and Qualitatively
-  
 Question Period in the Canadian House of Commons has specific qualities that 
 have caused it to be described as resembling “a Roman coliseum where gladiators spill 
 blood and fight for the crowd's emotions” (Chong, 2008). For the past several decades, 

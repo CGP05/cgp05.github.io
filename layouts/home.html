@@ -1,0 +1,166 @@
+{{ define "main" }}
+{{- $personal := site.GetPage "/portfolio/personal-projects" }}
+{{- $school := site.GetPage "/portfolio/school-projects" }}
+{{- $essays := site.GetPage "/portfolio/school-projects/essays" }}
+{{- $about := site.GetPage "/about" }}
+
+<div class="portfolio-home">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Economics <span>·</span> Applied Statistics</p>
+      {{- with site.Params.homeInfoParams }}
+      <h1 id="home-title">{{ .Title }}</h1>
+      <div class="hero-summary">{{ .Content | markdownify }}</div>
+      {{- end }}
+      <div class="hero-actions">
+        <a class="button button-primary" href="#personal-projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://github.com/cgp05">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-focus">
+        <span class="hero-focus-label">Areas of focus</span>
+        <span>Econometrics</span>
+        <span>Canadian data</span>
+        <span>Data visualization</span>
+      </div>
+    </div>
+
+    {{- with $personal }}
+    {{- range .RegularPagesRecursive }}
+    {{- if eq .Slug "wikipedia-loess" }}
+    <aside class="featured-analysis">
+      <a href="{{ .RelPermalink }}" aria-label="View project: {{ .Title }}">
+        <div class="featured-analysis-heading">
+          <span>Featured analysis</span>
+        </div>
+        <div class="featured-analysis-image">
+          <img src="/images/carney-government-approval-polls-for-website.svg" alt="LOESS chart of approval and disapproval ratings for the Carney government" fetchpriority="high">
+        </div>
+        <div class="featured-analysis-caption">
+          <span>Time series <span aria-hidden="true">·</span> Canadian polling</span>
+          <h2>Tracking government approval</h2>
+          <span class="featured-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </aside>
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  </section>
+
+  <div class="focus-ribbon" aria-label="Education and tools">
+    <div><span>MAJOR</span><strong>Economics</strong></div>
+    <div><span>MINORS</span><strong>Applied Statistics <i>+</i> Political Science</strong></div>
+    <div><span>TOOLS</span><strong>Python <i>·</i> R <i>·</i> SQL <i>·</i> Excel</strong></div>
+  </div>
+
+  {{- with $personal }}
+  <section id="personal-projects" class="page-section project-section">
+    <div class="section-heading">
+      <div>
+        <h2>Personal projects</h2>
+      </div>
+    </div>
+    <div class="project-grid">
+      {{- range $index, $page := .RegularPagesRecursive.ByWeight }}
+      {{- if not .Draft }}
+      {{- $category := "Independent project" }}
+      {{- if eq .Slug "wikipedia-loess" }}
+      {{- $category = "Time series · Polling data" }}
+      {{- else if eq .Slug "wikipedia-map" }}
+      {{- $category = "Election data · Visualization" }}
+      {{- else if eq .Title "Econometrics from Stata to R and Python" }}
+      {{- $category = "Independent project · Open source" }}
+      {{- end }}
+      <article class="project-card">
+        {{- if eq .Slug "wikipedia-loess" }}
+        <a class="project-card-image" href="{{ .RelPermalink }}">
+          <img src="/images/carney-government-approval-polls-for-website.svg" alt="Chart tracking Canadian government approval and disapproval" loading="lazy">
+        </a>
+        {{- else if eq .Slug "wikipedia-map" }}
+        <a class="project-card-image map-image" href="{{ .RelPermalink }}">
+          <img src="/images/Canada_Election_2025_Results_Map_Gains%20for%20website.svg" alt="Map showing riding holds and gains in the 2025 Canadian federal election" loading="lazy">
+        </a>
+        {{- else }}
+        <div class="project-card-visual code-translation" aria-hidden="true">
+          <strong>Stata <i>→</i> R <i>·</i> Python</strong>
+        </div>
+        {{- end }}
+        <div class="project-card-content">
+          <p class="project-category">{{ $category }}</p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h3>
+        </div>
+      </article>
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $school }}
+  <section id="school-projects" class="page-section academic-section">
+    <div class="section-heading">
+      <div>
+        <h2>Course projects</h2>
+      </div>
+    </div>
+    <div class="academic-grid">
+      {{- range .RegularPages.ByTitle }}
+      {{- if not .Draft }}
+      {{- $category := "Course project" }}
+      {{- if eq .Slug "eco202-paper" }}
+      {{- $category = "Macroeconomics · Python" }}
+      {{- else if eq .Slug "csc108-project" }}
+      {{- $category = "Claims analysis · Python" }}
+      {{- end }}
+      <article class="academic-card">
+        <p class="project-category">{{ $category }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h3>
+      </article>
+      {{- end }}
+      {{- end }}
+
+      {{- with $essays }}
+      {{- if not .Draft }}
+      <article class="academic-card writing-card">
+        <p class="project-category">Selected essays</p>
+        <h3><a href="{{ .RelPermalink }}">Academic writing <span aria-hidden="true">↗</span></a></h3>
+        <ul class="essay-list">
+          {{- range .RegularPages.ByTitle }}
+          {{- if not .Draft }}
+          {{- $essayTitle := .Title }}
+          {{- if eq .Title "Kindergarten or Coliseum? Question Period and Canadian Democracy Analyzed Quantitatively and Qualitatively" }}
+          {{- $essayTitle = "Kindergarten or Coliseum" }}
+          {{- else if eq .Title "The Toronto Port Lands’ Brownfield Site Redevelopment" }}
+          {{- $essayTitle = "Toronto Port Lands Redevelopment" }}
+          {{- end }}
+          <li><a href="{{ .RelPermalink }}">{{ $essayTitle }}</a></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </article>
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $about }}
+  <section id="about" class="page-section about-section">
+    <div class="section-heading">
+      <div>
+        <h2>About</h2>
+      </div>
+    </div>
+    <div class="about-content post-content md-content">{{ .Content }}</div>
+  </section>
+  {{- end }}
+
+  <footer class="portfolio-footer">
+    <span>Economics <span aria-hidden="true">·</span> Applied Statistics</span>
+    <div>
+      <a href="https://github.com/cgp05">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+{{ end }}

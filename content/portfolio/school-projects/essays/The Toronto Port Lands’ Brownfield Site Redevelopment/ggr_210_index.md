@@ -1,10 +1,8 @@
 ---
-title: GGR210 Social Geography
+title: The Toronto Port Lands’ Brownfield Site Redevelopment
 hiddenInHomeList: true
 ---
 
-# The Toronto Port Lands’ Brownfield Site Redevelopment 
- 
 ## Introduction
 Since the Industrial Revolution, humans have used a significant amount of land in 
 urban areas for industrial activities. This very often results in the underlying land becoming polluted, which is called a brownfield site (Slawsky et al., 2022). There are an estimated 5 million brownfield sites around the world (Hou et al, 2023), making them a very significant issue that generally does not receive a lot of attention.  In Toronto, there is a parcel of land called the Port Lands that was a prime example of a brownfield site. It is located at the mouth of the Don River and the Keating Channel surrounded by Lake Ontario. In this paper, I will argue that the development of the Toronto Port Land’s brownfield site will significantly benefit the community by reducing pollution, revitalizing the ecosystem with more habitat space, as well as creating jobs, affordable housing, and more spaces for recreational activities. In doing so, this paper will outline the history of the Toronto Port Land’s brownfield site, what redevelopment has been done and the plans for its future, how the project will benefit the local community, why it is beneficial for human heath and the environment to redevelop brownfield sites, how it will relieve housing and job shortages, and my personal opinion about the Toronto Port Lands project.  
