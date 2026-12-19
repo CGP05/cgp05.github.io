@@ -1,5 +1,5 @@
 ---
-title: "Local time series regression of Carney government approval and disapproval"
+title: "Local time series regression of Carney government approval and disapproval rates"
 draft: false
 slug: "wikipedia-loess"
 weight: 1

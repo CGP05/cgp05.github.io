@@ -15,6 +15,7 @@
       <div class="hero-actions">
         <a class="button button-primary" href="#personal-projects">Explore projects <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://github.com/cgp05">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://www.linkedin.com/in/christian-pasquali/">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-focus">
         <span class="hero-focus-label">Areas of focus</span>
@@ -115,6 +116,11 @@
       <article class="academic-card">
         <p class="project-category">{{ $category }}</p>
         <h3><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h3>
+        {{- if eq .Slug "eco202-paper" }}
+        <p class="academic-takeaway">Used Python to analyze Canadian government spending and GDP growth over roughly four decades.</p>
+        {{- else if eq .Slug "csc108-project" }}
+        <p class="academic-takeaway">Cleaned and analyzed claims data, implementing an OLS slope from scratch and comparing charges by region.</p>
+        {{- end }}
       </article>
       {{- end }}
       {{- end }}
@@ -159,6 +165,7 @@
     <span>Economics <span aria-hidden="true">·</span> Applied Statistics</span>
     <div>
       <a href="https://github.com/cgp05">GitHub</a>
+      <a href="https://www.linkedin.com/in/christian-pasquali/">LinkedIn</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

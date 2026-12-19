@@ -466,6 +466,13 @@ body.list .header-nav .logo > a {
   font-size: 1.2rem;
 }
 
+.academic-takeaway {
+  margin: 0.75rem 0 0;
+  color: var(--folio-muted);
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
 .writing-card .essay-list {
   display: grid;
   gap: 0.45rem;
