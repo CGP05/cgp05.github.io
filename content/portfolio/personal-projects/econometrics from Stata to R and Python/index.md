@@ -11,4 +11,4 @@ I adapted Stata code from the introductory econometrics course ECO220 into R and
 
 I plan to expand this project as I take more econometrics courses.
 
-[View the code on GitHub](https://github.com/CGP05/econometrics-Stata-to-R-and-Python).
+[View the code on GitHub](https://github.com/CGP05/Stata-to-R-and-Python-for-econometrics).
