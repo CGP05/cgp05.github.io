@@ -345,6 +345,10 @@ body.list .header-nav .logo > a {
   gap: 1rem;
 }
 
+.project-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .project-card,
 .academic-card {
   min-width: 0;
@@ -493,6 +497,35 @@ body.list .header-nav .logo > a {
   text-decoration-color: var(--folio-accent);
 }
 
+.archive-section {
+  padding: 2rem 0;
+}
+
+.archive-section .section-heading {
+  margin-bottom: 0.8rem;
+}
+
+.archive-section .section-heading h2 {
+  font-size: 1.7rem;
+}
+
+.archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+  color: var(--folio-accent-dark);
+  font-size: 0.9rem;
+}
+
+.archive-links a {
+  text-decoration-color: var(--folio-line);
+  text-underline-offset: 0.2em;
+}
+
+.archive-links a:hover {
+  text-decoration-color: var(--folio-accent);
+}
+
 .about-section {
   border-bottom: 0;
 }
@@ -534,13 +567,18 @@ body.list .header-nav .logo > a {
   text-underline-offset: 0.2em;
 }
 
+@media (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 850px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
     gap: 2rem;
   }
 
-  .project-grid,
   .academic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

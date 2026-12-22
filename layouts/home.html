@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{- $personal := site.GetPage "/portfolio/personal-projects" }}
-{{- $school := site.GetPage "/portfolio/school-projects" }}
 {{- $essays := site.GetPage "/portfolio/school-projects/essays" }}
 {{- $about := site.GetPage "/about" }}
 
@@ -38,7 +37,7 @@
           <img src="/images/carney-government-approval-polls-for-website.svg" alt="LOESS chart of approval and disapproval ratings for the Carney government" fetchpriority="high">
         </div>
         <div class="featured-analysis-caption">
-          <span>Time series <span aria-hidden="true">·</span> Canadian polling</span>
+          <span>Canadian polling <span aria-hidden="true">·</span> LOESS</span>
           <h2>Tracking government approval</h2>
           <span class="featured-arrow" aria-hidden="true">↗</span>
         </div>
@@ -55,34 +54,33 @@
     <div><span>TOOLS</span><strong>Python <i>·</i> R <i>·</i> SQL <i>·</i> Excel</strong></div>
   </div>
 
-  {{- with $personal }}
   <section id="personal-projects" class="page-section project-section">
     <div class="section-heading">
       <div>
-        <h2>Personal projects</h2>
+        <h2>Projects</h2>
       </div>
     </div>
     <div class="project-grid">
-      {{- range $index, $page := .RegularPagesRecursive.ByWeight }}
+      {{- $selectedTitles := slice "Health Insurance Claims Analysis with Python" "Econometrics from Stata to R and Python" "Non-Parametric Smoothing & ETL (150k+ combined sample size)" "Government Spending and GDP Growth in Canada: A 40-Year Analysis" }}
+      {{- range $title := $selectedTitles }}
+      {{- range where site.RegularPages "Title" $title }}
       {{- if not .Draft }}
       {{- $category := "Independent project" }}
-      {{- if eq .Slug "wikipedia-loess" }}
-      {{- $category = "Time series · Polling data" }}
-      {{- else if eq .Slug "wikipedia-map" }}
-      {{- $category = "Election data · Visualization" }}
+      {{- if eq .Title "Health Insurance Claims Analysis with Python" }}
+      {{- $category = "Claims analysis · Python" }}
       {{- else if eq .Title "Econometrics from Stata to R and Python" }}
       {{- $category = "Independent project · Open source" }}
+      {{- else if eq .Title "Non-Parametric Smoothing & ETL (150k+ combined sample size)" }}
+      {{- $category = "Polling data" }}
+      {{- else if eq .Slug "eco202-paper" }}
+      {{- $category = "Macroeconomics · Python" }}
       {{- end }}
       <article class="project-card">
         {{- if eq .Slug "wikipedia-loess" }}
         <a class="project-card-image" href="{{ .RelPermalink }}">
           <img src="/images/carney-government-approval-polls-for-website.svg" alt="Chart tracking Canadian government approval and disapproval" loading="lazy">
         </a>
-        {{- else if eq .Slug "wikipedia-map" }}
-        <a class="project-card-image map-image" href="{{ .RelPermalink }}">
-          <img src="/images/Canada_Election_2025_Results_Map_Gains%20for%20website.svg" alt="Map showing riding holds and gains in the 2025 Canadian federal election" loading="lazy">
-        </a>
-        {{- else }}
+        {{- else if eq .Title "Econometrics from Stata to R and Python" }}
         <div class="project-card-visual code-translation" aria-hidden="true">
           <strong>Stata <i>→</i> R <i>·</i> Python</strong>
         </div>
@@ -94,62 +92,27 @@
       </article>
       {{- end }}
       {{- end }}
+      {{- end }}
     </div>
   </section>
-  {{- end }}
 
-  {{- with $school }}
-  <section id="school-projects" class="page-section academic-section">
+  <section id="archive" class="page-section archive-section">
     <div class="section-heading">
       <div>
-        <h2>Course projects</h2>
+        <h2>Archive</h2>
       </div>
     </div>
-    <div class="academic-grid">
-      {{- range .RegularPages.ByTitle }}
-      {{- if not .Draft }}
-      {{- $category := "Course project" }}
-      {{- if eq .Slug "eco202-paper" }}
-      {{- $category = "Macroeconomics · Python" }}
-      {{- else if eq .Slug "csc108-project" }}
-      {{- $category = "Claims analysis · Python" }}
+    <div class="archive-links">
+      {{- with site.GetPage "/portfolio/personal-projects/wikipedia/wikipedia_map" }}
+      <a href="{{ .RelPermalink }}">2025 election map <span aria-hidden="true">↗</span></a>
       {{- end }}
-      <article class="academic-card">
-        <p class="project-category">{{ $category }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h3>
-        {{- if eq .Slug "eco202-paper" }}
-        <p class="academic-takeaway">Used Python to analyze Canadian government spending and GDP growth over roughly four decades.</p>
-        {{- else if eq .Slug "csc108-project" }}
-        <p class="academic-takeaway">Cleaned and analyzed claims data, implementing an OLS slope from scratch and comparing charges by region.</p>
-        {{- end }}
-      </article>
-      {{- end }}
-      {{- end }}
-
       {{- with $essays }}
       {{- if not .Draft }}
-      <article class="academic-card writing-card">
-        <p class="project-category">Selected essays</p>
-        <h3><a href="{{ .RelPermalink }}">Academic writing <span aria-hidden="true">↗</span></a></h3>
-        <ul class="essay-list">
-          {{- range .RegularPages.ByTitle }}
-          {{- if not .Draft }}
-          {{- $essayTitle := .Title }}
-          {{- if eq .Title "Kindergarten or Coliseum? Question Period and Canadian Democracy Analyzed Quantitatively and Qualitatively" }}
-          {{- $essayTitle = "Kindergarten or Coliseum" }}
-          {{- else if eq .Title "The Toronto Port Lands’ Brownfield Site Redevelopment" }}
-          {{- $essayTitle = "Toronto Port Lands Redevelopment" }}
-          {{- end }}
-          <li><a href="{{ .RelPermalink }}">{{ $essayTitle }}</a></li>
-          {{- end }}
-          {{- end }}
-        </ul>
-      </article>
+      <a href="{{ .RelPermalink }}">Academic writing <span aria-hidden="true">↗</span></a>
       {{- end }}
       {{- end }}
     </div>
   </section>
-  {{- end }}
 
   {{- with $about }}
   <section id="about" class="page-section about-section">

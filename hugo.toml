@@ -13,7 +13,7 @@ Title = "Christian Pasquali"
 Content = """
 I’m an Economics major and Applied Statistics minor student at the [University of Toronto Mississauga](https://utm.utoronto.ca/).  
 Aspiring Junior Data Analyst — Python, R, SQL, and Excel, with econometrics and statistical analysis.  
-I build applied data projects
+I build applied data projects.
 """
 
 [[menu.main]]
@@ -24,14 +24,14 @@ weight = 1
 
 [[menu.main]]
 identifier = "personal-projects"
-name = "Personal projects"
+name = "Projects"
 url = "/#personal-projects"
 weight = 2
 
 [[menu.main]]
-identifier = "school-projects"
-name = "Course projects"
-url = "/#school-projects"
+identifier = "archive"
+name = "Archive"
+url = "/#archive"
 weight = 3
 
 [[menu.main]]
