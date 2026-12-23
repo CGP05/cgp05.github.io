@@ -14,6 +14,6 @@ Added a data visualization map of the ridings that were held and flipped in the 
 
 I made the map by editing an SVG (Scalable Vector Graphics ) file in Inkscape.
 
-I also regularly maintain Wikipedia, especially by finding and cleaning polling data related to Canadian elections:
+I also regularly [maintain Wikipedia](https://en.wikipedia.org/wiki/User:CGP05), especially by finding and cleaning polling data related to Canadian elections:
 
 {{< sized-image src="/images/yir_2026.jpg" alt="Wikipedia year in review showing 67,170,955 views of pages with Christian Pasquali's edits in 2026" width="400" >}}
